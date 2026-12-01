@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,11 +6,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>This PC - File Explorer</title>
-    <!-- Bootstrap 5 CSS -->
+
+    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FontAwesome for Icons -->
+
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="metersscript.js"></script>
 
     <style>
         :root {
@@ -20,24 +22,22 @@
         }
 
         body {
-            background-color: #ffffff;
+            background: white;
             font-family: 'Segoe UI', Tahoma, sans-serif;
             margin: 0;
             overflow-x: hidden;
         }
 
-        /* Sidebar Styling */
+        /* Sidebar */
         .sidebar {
-            background-color: var(--sidebar-gray);
-            height: 100vh;
+            background: var(--sidebar-gray);
+            min-height: 100vh;
             border-right: 1px solid #dcdcdc;
             padding-top: 20px;
-            position: fixed;
-            width: 220px;
         }
 
         .sidebar-item {
-            padding: 5px 20px;
+            padding: 9px 15px;
             font-size: 13px;
             color: #333;
             cursor: pointer;
@@ -52,61 +52,90 @@
         }
 
         .sidebar-item:hover {
-            background-color: #e0e0e0;
+            background: #e0e0e0;
         }
 
         .active-sidebar {
-            background-color: #d0d0d0;
+            background: #d0d0d0;
             font-weight: bold;
         }
 
-        /* Main Content Area */
+        /* Main Content */
         .main-content {
-            margin-left: 220px;
             padding: 20px;
+            min-width: 0;
         }
 
-        /* Explorer Header / Address Bar */
+        /* Address Bar */
         .address-bar {
-            background: #fff;
+            background: white;
             border: 1px solid #ccc;
-            padding: 5px 10px;
+            padding: 9px 12px;
             margin-bottom: 20px;
             font-size: 13px;
-            display: flex;
-            align-items: center;
         }
 
+        /* Section Header */
         .section-header {
             font-size: 14px;
             color: #444;
             border-bottom: 1px solid #ddd;
-            padding-bottom: 5px;
+            padding-bottom: 8px;
             margin-bottom: 15px;
             display: flex;
             justify-content: space-between;
+            align-items: center;
         }
 
-        /* Drive Card Styling (Grid Layout) */
+        .section-header i {
+            cursor: pointer;
+        }
+
+        /* Folder */
+        .folder-box {
+            padding: 15px 5px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .folder-box:hover {
+            background: var(--hover-blue);
+            border-color: var(--border-blue);
+        }
+
+        .folder-box i {
+            font-size: 40px;
+            color: #e8b323;
+        }
+
+        .folder-box div {
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        /* Drive */
         .drive-box {
             background: white;
             border: 1px solid transparent;
-            padding: 10px;
+            padding: 12px;
             display: flex;
             align-items: center;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: 0.2s;
             margin-bottom: 15px;
+            border-radius: 4px;
         }
 
         .drive-box:hover {
-            background-color: var(--hover-blue);
+            background: var(--hover-blue);
             border-color: var(--border-blue);
         }
 
         .icon-stack {
             position: relative;
-            font-size: 44px;
+            font-size: 42px;
             color: var(--explorer-blue);
             margin-right: 12px;
         }
@@ -118,11 +147,11 @@
             font-size: 11px;
             background: var(--explorer-blue);
             color: white;
-            padding: 1px 2px;
-            border-radius: 1px;
+            padding: 2px;
+            border-radius: 2px;
         }
 
-        /* Meter Customization */
+        /* Meter */
         meter {
             width: 100%;
             height: 15px;
@@ -137,10 +166,7 @@
             border-radius: 0;
         }
 
-        meter::-webkit-meter-optimum-value {
-            background: #26a0da;
-        }
-
+        meter::-webkit-meter-optimum-value,
         meter::-webkit-meter-suboptimum-value {
             background: #26a0da;
         }
@@ -151,154 +177,290 @@
 
         .drive-title {
             font-size: 13px;
-            margin-bottom: 1px;
-            color: #000;
-            white-space: nowrap;
+            margin-bottom: 5px;
+            color: black;
         }
 
         .drive-text {
             font-size: 11px;
             color: #666;
+            margin-top: 4px;
         }
 
+        /* Tooltip */
+        .meter-wrapper {
+            position: relative;
+        }
 
-        #tip,
-        #tip1,
-        #tip2,
-        #tip3 {
+        .tip {
             display: none;
             position: absolute;
+            top: -30px;
+            right: 0;
             background: black;
             color: white;
-            padding: 8px 10px;
+            padding: 5px 9px;
             border-radius: 4px;
-            font-size: 12px;
+            font-size: 11px;
+            z-index: 10;
         }
 
-        #mtr:hover+#tip {
+        .meter-wrapper:hover .tip {
             display: block;
         }
 
-        #mtr1:hover+#tip1 {
-            display: block;
+        .toggle-icon {
+            transition: transform 0.3s;
         }
 
-        #mtr2:hover+#tip2 {
-            display: block;
-        }
-
-        #mtr3:hover+#tip3 {
-            display: block;
+        .collapsed .toggle-icon {
+            transform: rotate(180deg);
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Sidebar -->
-    <div class="sidebar d-none d-md-block">
-        <div class="sidebar-item"><i class="fas fa-star"></i> Quick access</div>
-        <div class="sidebar-item"><i class="fab fa-dropbox"></i> Dropbox</div>
-        <div class="sidebar-item"><i class="fas fa-cloud"></i> OneDrive</div>
-        <div class="sidebar-item active-sidebar"><i class="fas fa-desktop"></i> This PC</div>
-        <div class="sidebar-item"><i class="fas fa-network-wired"></i> Network</div>
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Sidebar: Hidden on Mobile -->
+            <div class="col-md-3 col-lg-2 d-none d-md-block sidebar">
+
+                <div class="sidebar-item">
+                    <i class="fas fa-star"></i> Quick access
+                </div>
+
+                <div class="sidebar-item">
+                    <i class="fab fa-dropbox"></i> Dropbox
+                </div>
+
+                <div class="sidebar-item">
+                    <i class="fas fa-cloud"></i> OneDrive
+                </div>
+
+                <div class="sidebar-item active-sidebar">
+                    <i class="fas fa-desktop"></i> This PC
+                </div>
+
+                <div class="sidebar-item">
+                    <i class="fas fa-network-wired"></i> Network
+                </div>
+
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-12 col-md-9 col-lg-10 main-content">
+
+                <!-- Address Bar -->
+                <div class="address-bar">
+                    <i class="fas fa-desktop me-2"></i>
+                    This PC
+                </div>
+
+                <!-- Folders Section -->
+                <div class="section-header">
+
+                    <span>Folders (6)</span>
+
+                    <i class="fas fa-chevron-up toggle-icon"
+                       data-bs-toggle="collapse"
+                       data-bs-target="#folderContent"
+                       role="button"></i>
+
+                </div>
+
+                <div class="collapse show" id="folderContent">
+
+                    <div class="row mb-4 text-center">
+
+                        <div class="col-6 col-sm-4 col-lg-2">
+                            <div class="folder-box">
+                                <i class="fas fa-folder"></i>
+                                <div>Desktop</div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-sm-4 col-lg-2">
+                            <div class="folder-box">
+                                <i class="fas fa-folder"></i>
+                                <div>Documents</div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-sm-4 col-lg-2">
+                            <div class="folder-box">
+                                <i class="fas fa-folder"></i>
+                                <div>Downloads</div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-sm-4 col-lg-2">
+                            <div class="folder-box">
+                                <i class="fas fa-folder"></i>
+                                <div>Music</div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-sm-4 col-lg-2">
+                            <div class="folder-box">
+                                <i class="fas fa-folder"></i>
+                                <div>Pictures</div>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-sm-4 col-lg-2">
+                            <div class="folder-box">
+                                <i class="fas fa-folder"></i>
+                                <div>Videos</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Drives Section -->
+                <div class="section-header">
+
+                    <span>Devices and drives (4)</span>
+
+                    <i class="fas fa-chevron-up toggle-icon"
+                       data-bs-toggle="collapse"
+                       data-bs-target="#driveContent"
+                       role="button"></i>
+
+                </div>
+
+                <div class="collapse show" id="driveContent">
+
+                    <div class="row">
+
+                        <!-- Drive C -->
+                        <div class="col-12 col-sm-6 col-lg-4">
+
+                            <div class="drive-box">
+
+                                <div class="icon-stack">
+                                    <i class="fas fa-hdd"></i>
+                                    <i class="fab fa-windows win-logo"></i>
+                                </div>
+
+                                <div class="w-100">
+
+                                    <div class="drive-title">Local Disk (C:)</div>
+
+                                    <div class="meter-wrapper">
+                                        <meter min="0" max="100" value="75"></meter>
+                                        <span class="tip">75% Used</span>
+                                    </div>
+
+                                    <div class="drive-text">
+                                        25.0 GB free of 100 GB
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Drive D -->
+                        <div class="col-12 col-sm-6 col-lg-4">
+
+                            <div class="drive-box">
+
+                                <div class="icon-stack">
+                                    <i class="fas fa-hdd"></i>
+                                </div>
+
+                                <div class="w-100">
+
+                                    <div class="drive-title">Drive (D:)</div>
+
+                                    <div class="meter-wrapper">
+                                        <meter min="0" max="100" value="55"></meter>
+                                        <span class="tip">55% Used</span>
+                                    </div>
+
+                                    <div class="drive-text">
+                                        45.0 GB free of 100 GB
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Drive E -->
+                        <div class="col-12 col-sm-6 col-lg-4">
+
+                            <div class="drive-box">
+
+                                <div class="icon-stack">
+                                    <i class="fas fa-hdd"></i>
+                                </div>
+
+                                <div class="w-100">
+
+                                    <div class="drive-title">Drive (E:)</div>
+
+                                    <div class="meter-wrapper">
+                                        <meter min="0" max="100" value="65"></meter>
+                                        <span class="tip">65% Used</span>
+                                    </div>
+
+                                    <div class="drive-text">
+                                        35.0 GB free of 100 GB
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Drive F -->
+                        <div class="col-12 col-sm-6 col-lg-4">
+
+                            <div class="drive-box">
+
+                                <div class="icon-stack">
+                                    <i class="fas fa-hdd"></i>
+                                </div>
+
+                                <div class="w-100">
+
+                                    <div class="drive-title">Drive (F:)</div>
+
+                                    <div class="meter-wrapper">
+                                        <meter min="0" max="100" value="20"></meter>
+                                        <span class="tip">20% Used</span>
+                                    </div>
+
+                                    <div class="drive-text">
+                                        80.0 GB free of 100 GB
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
     </div>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <!-- Address Bar -->
-        <div class="address-bar">
-            <i class="fas fa-desktop me-2"></i> This PC
-        </div>
-
-        <!-- Section 1: Folders (Optional) -->
-        <div class="section-header">
-            <span>Folders (6)</span>
-            <i class="fas fa-chevron-up toggleDrives"></i>
-        </div>
-        <div class="row mb-4 text-center driveContent">
-            <div class="col-2"><i class="fas fa-folder text-warning fa-3x"></i>
-                <div class="small"> <a href="C:\Users\HP\OneDrive\Desktop">Desktop</a></div>
-            </div>
-            <div class="col-2"><i class="fas fa-folder text-warning fa-3x"></i>
-                <div class="small">Documents</div>
-            </div>
-            <div class="col-2"><i class="fas fa-folder text-warning fa-3x"></i>
-                <div class="small">Downloads</div>
-            </div>
-            <div class="col-2"><i class="fas fa-folder text-warning fa-3x"></i>
-                <div class="small">Music</div>
-            </div>
-            <div class="col-2"><i class="fas fa-folder text-warning fa-3x"></i>
-                <div class="small">Pictures</div>
-            </div>
-            <div class="col-2"><i class="fas fa-folder text-warning fa-3x"></i>
-                <div class="small">Videos</div>
-            </div>
-        </div>
-
-        <!-- Section 2: Drives -->
-        <div class="section-header">
-            <span>Devices and drives (4)</span>
-            <i class="fas fa-chevron-up toggleDrives"></i>
-        </div>
-
-        <div class="row driveContent">
-            <!-- Drive C -->
-            <div class="col-lg-4 col-md-6">
-                <div class="drive-box">
-                    <div class="icon-stack"><i class="fas fa-hdd"></i><i class="fab fa-windows win-logo"></i></div>
-                    <div class="w-100">
-                        <div class="drive-title">Local Disk (C:)</div>
-                        <meter min="0" max="100" value="75" id="mtr"></meter>
-
-                        <span id="tip">75%</span>
-                        <div class="drive-text">25.0 GB free of 100 GB</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Drive D -->
-            <div class="col-lg-4 col-md-6">
-                <div class="drive-box">
-                    <div class="icon-stack"><i class="fas fa-hdd"></i></div>
-                    <div class="w-100">
-                        <div class="drive-title"> Drive(D:)</div>
-                        <meter min="0" max="100" value="55" id="mtr1"></meter>
-                        <span id="tip1">55%</span>
-                        <div class="drive-text">2.1 GB free of 100 GB</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Drive E -->
-            <div class="col-lg-4 col-md-6">
-                <div class="drive-box">
-                    <div class="icon-stack"><i class="fas fa-hdd"></i></div>
-                    <div class="w-100">
-                        <div class="drive-title"> Drive(E:)</div>
-                        <meter min="0" max="100" value="65" id="mtr2"></meter>
-                        <span id="tip2">65%</span>
-                        <div class="drive-text">2.1 GB free of 100 GB</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Drive F -->
-            <div class="col-lg-4 col-md-6">
-                <div class="drive-box">
-                    <div class="icon-stack"><i class="fas fa-hdd"></i></div>
-                    <div class="w-100">
-                        <div class="drive-title">Drive (F:)</div>
-                        <meter min="0" max="100" value="20" id="mtr3"></meter>
-                        <span id="tip3">20%</span>
-                        <div class="drive-text">80.0 GB free of 100 GB</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
-
 </html>
+```
